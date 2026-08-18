@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Agriculture Irrigation System</title>
+    <meta http-equiv="refresh" content="5">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f8; }
+        h1 { color: #1b5e20; }
+        .cards { display: flex; gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex: 1; }
+        .card h2 { margin: 0; font-size: 28px; }
+        .pump-on { color: #2e7d32; font-weight: bold; }
+        .pump-off { color: #757575; font-weight: bold; }
+        table { border-collapse: collapse; width: 100%; background: white; margin-top: 20px; }
+        th, td { padding: 8px 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #1b5e20; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Smart Agriculture Irrigation System</h1>
+    {% if latest %}
+    <div class="cards">
+        <div class="card"><p>Soil Moisture</p><h2>{{ latest.soil_moisture }}%</h2></div>
+        <div class="card"><p>Temperature</p><h2>{{ latest.temperature }}°C</h2></div>
+        <div class="card"><p>Humidity</p><h2>{{ latest.humidity }}%</h2></div>
+        <div class="card">
+            <p>Irrigation Pump</p>
+            <h2 class="{{ 'pump-on' if pump_status == 'ON' else 'pump-off' }}">{{ pump_status }}</h2>
+        </div>
+    </div>
+    {% else %}
+    <p>Waiting for first sensor reading...</p>
+    {% endif %}
+
+    <h3>Recent History</h3>
+    <table>
+        <tr><th>Time</th><th>Moisture %</th><th>Temp °C</th><th>Humidity %</th><th>Pump</th></tr>
+        {% for row in history %}
+        <tr>
+            <td>{{ row.timestamp }}</td>
+            <td>{{ row.soil_moisture }}</td>
+            <td>{{ row.temperature }}</td>
+            <td>{{ row.humidity }}</td>
+            <td>{{ row.pump_status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
